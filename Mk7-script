@@ -1,0 +1,155 @@
+--====================================================--
+-- MK7
+-- SCRIPT FEITO POR MK
+-- Sistema de Key + Interface (V2)
+--====================================================--
+
+--// SERVIÇOS
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+
+--// CONFIGURAÇÃO
+local KEY_CORRETA = "MK7XIT"
+
+--// GUI PRINCIPAL
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MK7_UI"
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+
+--====================================================--
+-- 🔐 TELA DE KEY
+--====================================================--
+
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Parent = ScreenGui
+KeyFrame.Size = UDim2.new(0, 300, 0, 180)
+KeyFrame.Position = UDim2.new(0.5, -150, 0.5, -90)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+KeyFrame.BorderSizePixel = 0
+KeyFrame.Active = true
+KeyFrame.Draggable = true
+KeyFrame.BackgroundTransparency = 1
+Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0,15)
+
+-- Fade In
+TweenService:Create(KeyFrame, TweenInfo.new(0.5), {BackgroundTransparency = 0}):Play()
+
+local KeyTitle = Instance.new("TextLabel", KeyFrame)
+KeyTitle.Size = UDim2.new(1,0,0,40)
+KeyTitle.BackgroundTransparency = 1
+KeyTitle.Text = "MK7 - SISTEMA DE KEY"
+KeyTitle.TextColor3 = Color3.fromRGB(0,170,255)
+KeyTitle.Font = Enum.Font.GothamBold
+KeyTitle.TextSize = 18
+
+local KeyBox = Instance.new("TextBox", KeyFrame)
+KeyBox.Size = UDim2.new(0.8,0,0,40)
+KeyBox.Position = UDim2.new(0.1,0,0.4,0)
+KeyBox.PlaceholderText = "Digite a Key..."
+KeyBox.BackgroundColor3 = Color3.fromRGB(30,30,30)
+KeyBox.TextColor3 = Color3.fromRGB(255,255,255)
+KeyBox.Font = Enum.Font.Gotham
+KeyBox.TextSize = 14
+Instance.new("UICorner", KeyBox).CornerRadius = UDim.new(0,10)
+
+local CheckButton = Instance.new("TextButton", KeyFrame)
+CheckButton.Size = UDim2.new(0.8,0,0,35)
+CheckButton.Position = UDim2.new(0.1,0,0.7,0)
+CheckButton.Text = "Verificar Key"
+CheckButton.BackgroundColor3 = Color3.fromRGB(0,170,255)
+CheckButton.TextColor3 = Color3.fromRGB(255,255,255)
+CheckButton.Font = Enum.Font.GothamBold
+CheckButton.TextSize = 14
+Instance.new("UICorner", CheckButton).CornerRadius = UDim.new(0,10)
+
+--====================================================--
+-- 🎮 UI PRINCIPAL
+--====================================================--
+
+local MainFrame = Instance.new("Frame", ScreenGui)
+MainFrame.Size = UDim2.new(0, 320, 0, 230)
+MainFrame.Position = UDim2.new(0.5, -160, 0.5, -115)
+MainFrame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+MainFrame.Visible = false
+MainFrame.Active = true
+MainFrame.Draggable = true
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0,15)
+
+local Title = Instance.new("TextLabel", MainFrame)
+Title.Size = UDim2.new(1,0,0,40)
+Title.BackgroundTransparency = 1
+Title.Text = "MK7"
+Title.TextColor3 = Color3.fromRGB(0,170,255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 22
+
+local Author = Instance.new("TextLabel", MainFrame)
+Author.Size = UDim2.new(1,0,0,20)
+Author.Position = UDim2.new(0,0,0.18,0)
+Author.BackgroundTransparency = 1
+Author.Text = "SCRIPT FEITO POR MK"
+Author.TextColor3 = Color3.fromRGB(150,150,150)
+Author.Font = Enum.Font.Gotham
+Author.TextSize = 12
+
+local ToggleButton = Instance.new("TextButton", MainFrame)
+ToggleButton.Size = UDim2.new(0.8,0,0,45)
+ToggleButton.Position = UDim2.new(0.1,0,0.5,0)
+ToggleButton.Text = "Ativar Círculo"
+ToggleButton.BackgroundColor3 = Color3.fromRGB(30,30,30)
+ToggleButton.TextColor3 = Color3.fromRGB(255,255,255)
+ToggleButton.Font = Enum.Font.GothamBold
+ToggleButton.TextSize = 16
+Instance.new("UICorner", ToggleButton).CornerRadius = UDim.new(0,10)
+
+local Circle = Instance.new("Frame", ScreenGui)
+Circle.Size = UDim2.new(0,160,0,160)
+Circle.Position = UDim2.new(0.5,-80,0.5,-80)
+Circle.BackgroundColor3 = Color3.fromRGB(0,170,255)
+Circle.BackgroundTransparency = 0.5
+Circle.Visible = false
+Circle.BorderSizePixel = 0
+Instance.new("UICorner", Circle).CornerRadius = UDim.new(1,0)
+
+--====================================================--
+-- ⚙️ FUNÇÕES
+--====================================================--
+
+local function ativarUI()
+	KeyFrame.Visible = false
+	MainFrame.Visible = true
+	
+	MainFrame.BackgroundTransparency = 1
+	TweenService:Create(MainFrame, TweenInfo.new(0.4), {BackgroundTransparency = 0}):Play()
+end
+
+local function mostrarErro()
+	KeyBox.Text = ""
+	KeyBox.PlaceholderText = "Key Incorreta!"
+	KeyBox.BackgroundColor3 = Color3.fromRGB(120,0,0)
+	task.wait(0.5)
+	KeyBox.BackgroundColor3 = Color3.fromRGB(30,30,30)
+end
+
+local enabled = false
+ToggleButton.MouseButton1Click:Connect(function()
+	enabled = not enabled
+	Circle.Visible = enabled
+	
+	if enabled then
+		ToggleButton.Text = "Desativar Círculo"
+		ToggleButton.BackgroundColor3 = Color3.fromRGB(0,170,255)
+	else
+		ToggleButton.Text = "Ativar Círculo"
+		ToggleButton.BackgroundColor3 = Color3.fromRGB(30,30,30)
+	end
+end)
+
+CheckButton.MouseButton1Click:Connect(function()
+	if KeyBox.Text == KEY_CORRETA then
+		ativarUI()
+	else
+		mostrarErro()
+	end
+end)
